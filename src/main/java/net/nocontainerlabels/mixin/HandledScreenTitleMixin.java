@@ -1,7 +1,14 @@
 package net.nocontainerlabels.mixin;
 
+import java.util.Set;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
@@ -10,11 +17,6 @@ import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-
-import java.util.Set;
 
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenTitleMixin {
@@ -23,20 +25,12 @@ public abstract class HandledScreenTitleMixin {
             "crafting", "enchant", "anvil", "brewing", "loom", "grindstone",
             "cartography", "stonecutter", "dispenser", "shulker_box", "hopper",
             "furnace", "smoker", "blast_furnace", "dropper", "chest", "ender_chest",
-            "barrel", "smithing"
-    );
+            "barrel", "smithing");
 
-    @WrapOperation(
-            method = "drawForeground",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/DrawContext;drawText(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)I",
-                    ordinal = 0
-            )
-    )
+    @WrapOperation(method = "drawForeground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;drawText(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)I", ordinal = 0))
     private int eraseContainerTitle(DrawContext instance, TextRenderer textRenderer, Text text,
-                                    int x, int y, int color, boolean shadow,
-                                    Operation<Integer> original) {
+            int x, int y, int color, boolean shadow,
+            Operation<Integer> original) {
         try {
             ScreenHandler handler = ((HandledScreen<?>) (Object) this).getScreenHandler();
             ScreenHandlerType<?> type = handler.getType();
