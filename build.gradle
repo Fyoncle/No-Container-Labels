@@ -10,7 +10,9 @@ base {
 	archivesName = project.archives_base_name
 }
 
-repositories {}
+repositories {
+    maven { url = "https://maven.fzzyhmstrs.me/" }
+}
 
 dependencies {
 	// To change the versions see the gradle.properties file
@@ -19,8 +21,10 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Fzzy Config
+    modImplementation "me.fzzyhmstrs:fzzy_config:${project.fzzyConfigVersion}"
 }
 
 processResources {
