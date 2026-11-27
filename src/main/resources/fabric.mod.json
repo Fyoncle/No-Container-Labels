@@ -29,6 +29,6 @@
     "fzzy_config": "*"
   },
     "fzzy_config": [
-      "elysiumcore"
+      "no-container-labels"
   ]
 }
