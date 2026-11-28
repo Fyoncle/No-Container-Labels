@@ -27,8 +27,5 @@
     "minecraft": "~1.21.1",
     "fabric-api": "*",
     "fzzy_config": "*"
-  },
-    "fzzy_config": [
-      "no-container-labels"
-  ]
+  }
 }
